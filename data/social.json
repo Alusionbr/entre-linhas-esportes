@@ -1,0 +1,6 @@
+[
+  { "nome": "YouTube", "url": "https://www.youtube.com/@entrelinhasesportes-j8y", "ativo": true },
+  { "nome": "Facebook: Entre Linhas Futebol", "url": "", "ativo": true, "_todo": "TODO: adicionar a URL da página do Facebook quando houver link; sem url, aparece só como texto." },
+  { "nome": "Instagram", "url": "", "ativo": false, "_todo": "TODO: preencher url e trocar ativo para true quando o perfil existir." },
+  { "nome": "TikTok", "url": "", "ativo": false, "_todo": "TODO: preencher url e trocar ativo para true quando o perfil existir." }
+]

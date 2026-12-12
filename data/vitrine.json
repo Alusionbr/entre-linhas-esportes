@@ -1,0 +1,9 @@
+{
+  "aviso": "Alguns links são de afiliados da Shopee: se você comprar, podemos receber uma comissão, sem custo extra para você.",
+  "itens": [
+    { "titulo": "[EXEMPLO] Camisa de time", "preco": "R$ --", "imagem": "", "emoji": "👕", "link": "#", "exemplo": true },
+    { "titulo": "[EXEMPLO] Chuteira de campo", "preco": "R$ --", "imagem": "", "emoji": "👟", "link": "#", "exemplo": true },
+    { "titulo": "[EXEMPLO] Bola oficial", "preco": "R$ --", "imagem": "", "emoji": "⚽", "link": "#", "exemplo": true },
+    { "titulo": "[EXEMPLO] Meião de futebol", "preco": "R$ --", "imagem": "", "emoji": "🧦", "link": "#", "exemplo": true }
+  ]
+}
