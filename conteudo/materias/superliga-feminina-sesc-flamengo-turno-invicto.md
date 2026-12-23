@@ -2,6 +2,8 @@
 titulo: Onze jogos, onze vitórias: Sesc RJ Flamengo vira o turno invicto na Superliga
 esporte: volei
 data: 2026-12-23
+imagem: volei-bloqueio-brasil
+credito: Bloqueio do Brasil. Foto de arquivo: Ministério da Defesa / Flickr, CC BY 2.0, com cortes
 resumo: O time carioca abriu cinco pontos sobre o Sesi Bauru. A primeira metade também definiu os confrontos da Copa Brasil.
 fontes: CBV|https://cbv.com.br/noticias/volei-de-quadra/2026-12-22/decima-primeira-rodada-da-superliga-feminina-define-classificados-para-a-copa-brasil; Web Vôlei|https://webvolei.com.br/superliga-feminina-veja-como-ficou-a-classificacao-apos-o-encerramento-do-turno/
 ---

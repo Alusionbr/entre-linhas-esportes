@@ -7,24 +7,62 @@
   const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // Brasília
 
-  // Tema
+  // Tema: escuro é o padrão
   $('[data-tema-troca]').addEventListener('click', () => {
-    const atual = document.documentElement.dataset.tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
-    guardar('el-tema', document.documentElement.dataset.tema = atual === 'escuro' ? 'claro' : 'escuro');
+    guardar('el-tema', document.documentElement.dataset.tema = document.documentElement.dataset.tema === 'claro' ? 'escuro' : 'claro');
   });
 
-  // Menu do celular: deixa a página atual à vista
-  const aqui = $('.menu a[aria-current]');
-  if (aqui) aqui.parentElement.scrollLeft = aqui.offsetLeft - 40;
+  // Capas: no celular desliza; no computador a faixa escolhida se abre
+  const capas = $('[data-capas]');
+  if (capas) {
+    const trilho = $('.capas-trilho', capas), itens = $$('.capa', capas), nomes = $$('[data-capa]', capas), largo = matchMedia('(min-width: 1000px)');
+    capas.classList.add('ligada');
+    const marca = (i) => {
+      itens.forEach((c, n) => c.classList.toggle('aberta', n === i));
+      nomes.forEach((b, n) => n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      const barra = nomes[0].parentElement; barra.scrollTo({ left: nomes[i].offsetLeft - barra.offsetLeft - 90, behavior: 'smooth' });
+    };
+    nomes.forEach((b, i) => b.addEventListener('click', () => trilho.scrollTo({ left: itens[i].offsetLeft - itens[0].offsetLeft, behavior: 'smooth' })));
+    let vez = 0, quadro;
+    trilho.addEventListener('scroll', () => {
+      if (largo.matches) return;
+      cancelAnimationFrame(quadro);
+      quadro = requestAnimationFrame(() => {
+        const fim = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4;
+        const i = fim ? itens.length - 1 : Math.round(trilho.scrollLeft / (itens[1].offsetLeft - itens[0].offsetLeft));
+        if (i !== vez) marca(vez = i);
+      });
+    }, { passive: true });
+    itens.forEach((c, i) => {
+      c.addEventListener('click', (e) => { if (largo.matches && !c.classList.contains('aberta')) { e.preventDefault(); marca(vez = i); } });
+      c.addEventListener('focusin', () => { if (largo.matches) marca(vez = i); });
+      if (!i) return;
+      c.tabIndex = -1;
+    });
+    largo.addEventListener('change', () => { if (largo.matches) trilho.scrollLeft = 0; });
+    // Teclado no computador: as faixas fechadas também recebem foco
+    if (largo.matches) itens.forEach((c, i) => { if (i) { c.tabIndex = 0; c.setAttribute('aria-label', $('.capa-nome', c).textContent); } });
+  }
+
+  // Abas
+  $$('.abas').forEach((lista) => {
+    const botoes = $$('button', lista), painel = (b) => document.getElementById(b.getAttribute('aria-controls'));
+    const abre = (b) => botoes.forEach((x) => { const sim = x === b; x.setAttribute('aria-selected', sim); x.tabIndex = sim ? 0 : -1; painel(x).hidden = !sim; });
+    lista.hidden = false; lista.parentElement.classList.add('com-abas');
+    abre(botoes.find((b) => `#${b.getAttribute('aria-controls')}` === location.hash) ?? botoes[0]);
+    botoes.forEach((b, i) => {
+      b.addEventListener('click', () => abre(b));
+      b.addEventListener('keydown', (e) => { const passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (passo) { const n = botoes[(i + passo + botoes.length) % botoes.length]; abre(n); n.focus(); } });
+    });
+  });
 
   // Datas: conta os dias e esconde o que já passou, mesmo sem gerar o site de novo
   $$('.evento').forEach((e) => { if (e.dataset.fim < hoje) e.remove(); });
   const cont = $('[data-contagem]');
   if (cont) {
     const dias = Math.round((Date.parse(cont.dataset.contagem) - Date.parse(hoje)) / 864e5);
-    if (dias < 0) cont.remove();
-    else if (dias === 0) { $('b', cont).textContent = 'Hoje'; $('b', cont).style.fontSize = '3.2rem'; $('.centro-dias', cont).textContent = 'é dia de'; }
-    else { $('b', cont).textContent = dias; $('.centro-dias', cont).textContent = dias === 1 ? 'dia para' : 'dias para'; }
+    if (dias < 0) cont.closest('.cartaz').remove();
+    else { $('b', cont).textContent = dias || 'x'; $('span', cont).textContent = dias === 0 ? 'Hoje' : dias === 1 ? 'dia' : 'dias'; }
   }
 
   // Meu time
@@ -33,7 +71,7 @@
     const t = time(), a = $('[data-meu-time]');
     a.hidden = !t;
     if (t) { a.textContent = t.nome; a.href = `${base}/clubes/${t.slug}/`; }
-    $$('[data-time]').forEach((b) => { b.hidden = false; const meu = t && t.slug === b.dataset.time; b.setAttribute('aria-pressed', !!meu); b.textContent = meu ? 'Remover dos favoritos' : 'Guardar como meu time'; });
+    $$('[data-time]').forEach((b) => { b.hidden = false; const meu = t && t.slug === b.dataset.time; b.setAttribute('aria-pressed', !!meu); b.textContent = meu ? 'Tirar meu time' : 'Meu time'; });
   }
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-time]');
@@ -65,28 +103,37 @@
   }
   mostraTime();
 
-  // Central de jogos
+  // Central de jogos: um dia por vez, ou a lista de um time
   const filtros = $('[data-filtros]');
   if (filtros) {
-    const comp = $('#f-comp'), nome = $('#f-time'), mais = $('[data-mais]'), cta = $('[data-contador]');
-    const dias = $$('.dia').map((el) => ({ el, jogos: $$('.jogo', el).map((j) => ({ j, comp: j.dataset.comp, times: semAcento(j.dataset.times) })) }));
-    const original = cta.textContent; let limite = 40;
-    const params = new URLSearchParams(location.search);
-    comp.value = params.get('comp') || ''; nome.value = params.get('time') || '';
+    const comp = $('#f-comp'), nome = $('#f-time'), mais = $('[data-mais]'), cta = $('[data-contador]'), faixa = $('.dias'), botoes = $$('button', faixa);
+    const dias = $$('.dia').map((el) => ({ el, d: el.dataset.d, grupos: $$('.grupo', el).map((g) => ({ g, jogos: $$('.jogo', g).map((j) => ({ j, comp: j.dataset.comp, times: semAcento(j.dataset.times) })) })) }));
+    let dia = dias[0].d, limite = 15;
     const aplica = () => {
-      const c = comp.value, n = semAcento(nome.value.trim()); let total = 0, vistos = 0;
+      const c = comp.value, n = semAcento(nome.value.trim()), livre = c || n; let total = 0, vistos = 0;
       for (const d of dias) {
-        let noDia = 0; const abre = vistos < limite;
-        for (const x of d.jogos) { const ok = (!c || x.comp === c) && (!n || x.times.includes(n)); if (ok) { total++; if (abre) noDia++; } x.j.hidden = !ok; }
+        let noDia = 0;
+        for (const { g, jogos } of d.grupos) {
+          let noGrupo = 0;
+          for (const x of jogos) {
+            const ok = livre ? (!c || x.comp === c) && (!n || x.times.includes(n)) : d.d === dia;
+            const ve = ok && (!livre || vistos + noDia + noGrupo < limite);
+            if (ok) total++; if (ve) noGrupo++; x.j.hidden = !ve;
+          }
+          g.hidden = !noGrupo; noDia += noGrupo;
+        }
         d.el.hidden = !noDia; vistos += noDia;
       }
-      mais.hidden = vistos >= total; $('[data-vazio]').hidden = total > 0;
-      cta.textContent = c || n ? (total === 1 ? '1 jogo encontrado' : `${total} jogos encontrados`) : original;
+      faixa.hidden = !!livre; mais.hidden = vistos >= total; $('[data-vazio]').hidden = total > 0;
+      cta.hidden = !livre; cta.textContent = total === 1 ? '1 jogo' : `${total} jogos`;
+      botoes.forEach((b) => b.setAttribute('aria-pressed', b.dataset.dia === dia));
     };
-    const muda = () => { limite = 40; aplica(); };
-    filtros.hidden = false; filtros.addEventListener('input', muda); filtros.addEventListener('submit', (e) => e.preventDefault());
-    mais.addEventListener('click', () => { limite += 60; aplica(); });
-    aplica();
+    filtros.hidden = false;
+    filtros.addEventListener('input', () => { limite = 15; aplica(); });
+    filtros.addEventListener('submit', (e) => e.preventDefault());
+    mais.addEventListener('click', () => { limite += 25; aplica(); });
+    faixa.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { dia = b.dataset.dia; aplica(); } });
+    aplica(); faixa.scrollLeft = faixa.scrollWidth;
   }
 
   // Matéria: progresso de leitura e copiar link

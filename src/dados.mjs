@@ -70,7 +70,7 @@ function lerMateria(arq) {
     for (const fim of ['.webp', '-p.webp']) if (!existsSync(join(RAIZ, 'img', nome + fim))) throw new Error(`Imagem ausente: img/${nome}${fim} (${arq})`);
   const nomes = (f.clubes ?? '').split(',').map((x) => x.trim()).filter(Boolean);
   for (const n of nomes) if (!clube(n)) throw new Error(`Clube desconhecido em ${arq}: ${n}`);
-  return { slug, titulo: f.titulo.replace(/(\d) x (\d)/g, '$1\u00a0x\u00a0$2'), resumo: f.resumo, data: f.data, atualizado: f.atualizado, imagem: f.imagem, credito: f.credito || 'Ilustração', esporte, secao, corpo,
+  return { slug, titulo: f.titulo.replace(/(\d) x (\d)/g, '$1\u00a0x\u00a0$2'), resumo: f.resumo, data: f.data, atualizado: f.atualizado, imagem: f.imagem, foco: f.foco ?? '50% 50%', credito: f.credito || 'Ilustração', esporte, secao, corpo,
     clubes: nomes.map(clube), url: `/${esporte.slug}/${slug}/`,
     fontes: (f.fontes ?? '').split(';').map((x) => x.trim()).filter(Boolean).map((x) => { const [nome, url] = x.split('|'); return { nome, url }; }),
     minutos: Math.max(1, Math.round(m[2].split(/\s+/).length / 200)) };

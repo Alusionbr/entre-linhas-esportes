@@ -2,6 +2,9 @@
 titulo: Fórmula 1 de 2027 tem 24 corridas, e Bortoleto segue na Audi
 esporte: automobilismo
 data: 2026-12-23
+imagem: audi-bortoleto-2026
+foco: 68% 50%
+credito: Bortoleto com a Audi em Silverstone, em 2026. Foto: Hraynor / Wikimedia Commons, CC BY-SA 4.0, com cortes
 resumo: A temporada abre em março, no Bahrein, e passa por Interlagos no começo de novembro, com corrida sprint. O Brasil terá dois pilotos no grid.
 fontes: Band|https://www.band.com.br/esportes/velocidade/formula-1/f1-2027-comeca-em-marco-veja-calendario-testes-e-grid-completo
 ---

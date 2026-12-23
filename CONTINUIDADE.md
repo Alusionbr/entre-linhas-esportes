@@ -34,8 +34,11 @@ Sem JavaScript o conteúdo continua legível. O tema e o time favorito ficam só
 
 ## Direção visual
 
-- As linhas do campo são a marca visual. A abertura da página inicial é o meio de campo: a linha separa o texto da foto e o círculo central traz a contagem regressiva.
-- Verde campo `#0b3d2e`, mata `#14634a`, dourado `#f2b705`, branco de cal. Cada esporte tem a cor do seu piso.
+- O site é pensado primeiro para o celular e funciona como um aplicativo: barra de navegação embaixo, abas dentro das páginas e pouca rolagem. Página comprida é defeito. Conteúdo novo entra em aba, em faixa que desliza ou em bloco que abre.
+- A abertura tem uma capa por esporte, separadas por linhas brancas. No celular elas deslizam. No computador são faixas verticais, e a escolhida se abre.
+- Foto real com licença livre vem primeiro nas capas. Ilustração fica nos tamanhos menores.
+- O tema escuro, verde de campo à noite, é o padrão. O claro fica no botão do topo.
+- Fundo `#051f17`, placas `#0b3125`, grama `#14634a`, dourado `#f2b705`. Cada esporte tem a cor do seu piso, e cada clube abre com as próprias cores.
 - Uma fonte só, Archivo: condensada e pesada nos títulos, normal no texto.
 - Evitar caixa-alta em rótulos, sombras em cartões, emojis e excesso de animação.
 - Conferir sempre em 360 px de largura, no computador e nos dois temas.

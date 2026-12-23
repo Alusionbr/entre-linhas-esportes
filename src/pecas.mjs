@@ -1,5 +1,5 @@
 // Peças reutilizadas em várias páginas.
-import { SITE_URL, COMPETICOES } from './config.mjs';
+import { SITE_URL, COMPETICOES, ESPORTES } from './config.mjs';
 import { site, redes, esportesAtivos, clubes, clube, vitrine, infoJogos } from './dados.mjs';
 import { quadra } from './quadras.mjs';
 import { esc, href, dataLonga, dataCurta, dataDia, diaSemana, maiuscula } from './util.mjs';
@@ -24,14 +24,16 @@ export const botao = (c, classe = '') => c.cores
 export const botaoDe = (nome, classe) => botao(clube(nome) ?? { nome }, classe);
 
 export const capa = (m, { grande = false, ansiosa = false } = {}) => m.imagem
-  ? `<img src="${href(`/img/${m.imagem}${grande ? '' : '-p'}.webp`)}" alt="" width="${grande ? 1200 : 640}" height="${grande ? 800 : 427}"${ansiosa ? ' fetchpriority="high"' : ' loading="lazy"'}>`
+  ? `<img src="${href(`/img/${m.imagem}${grande ? '' : '-p'}.webp`)}" alt="" width="${grande ? 1200 : 640}" height="${grande ? 800 : 427}" style="object-position:${m.foco}"${ansiosa ? ' fetchpriority="high"' : ' loading="lazy"'}>`
   : `<span class="capa-quadra" style="--piso:${m.esporte.piso}">${quadra(m.esporte.slug, { jogada: true, margem: 0.1 })}</span>`;
 
-export const rotulo = (m) => m.secao ? m.secao.nome : m.esporte.nome;
-export const chamada = (m, { nivel = 3, resumo = false, classe = '' } = {}) => `<article class="chamada ${classe}">
-<div class="chamada-capa">${capa(m, { grande: classe.includes('principal') })}</div>
-<div class="chamada-texto"><h${nivel}><a href="${href(m.url)}">${esc(m.titulo)}</a></h${nivel}>${resumo ? `<p>${esc(m.resumo)}</p>` : ''}
-<p class="meta">${esc(rotulo(m))}, <time datetime="${m.data}">${dataLonga(m.data).replace(/ de \d{4}$/, '')}</time></p></div></article>`;
+const dia = (m) => `<time datetime="${m.data}">${dataLonga(m.data).replace(/ de \d{4}$/, '')}</time>`;
+// Linha compacta: título à esquerda, foto pequena à direita.
+export const linhaMateria = (m, nivel = 3) => `<li class="linha"><div><p class="onde" style="--piso:${m.esporte.piso}">${esc(m.secao && m.esporte.slug === 'futebol' ? m.secao.nome : m.esporte.nome)}</p><h${nivel}><a href="${href(m.url)}">${esc(m.titulo)}</a></h${nivel}><p class="miudo">${dia(m)}</p></div><div class="linha-foto">${capa(m)}</div></li>`;
+export const lista = (ms, nivel) => `<ul class="linhas-materias">${ms.map((m) => linhaMateria(m, nivel)).join('')}</ul>`;
+// Abas: sem JavaScript, os painéis aparecem um embaixo do outro.
+export const abas = (rotulo, itens) => `<div class="abas" role="tablist" aria-label="${rotulo}" hidden>${itens.map(([id, nome], i) => `<button type="button" role="tab" id="aba-${id}" aria-controls="${id}" aria-selected="${i === 0}">${nome}</button>`).join('')}</div>
+${itens.map(([id, nome, html]) => `<section class="painel" id="${id}" role="tabpanel" aria-labelledby="aba-${id}">${html}</section>`).join('\n')}`;
 
 // ---------- Jogos ----------
 export function linhaJogo(j, { mostraComp = true } = {}) {
@@ -43,9 +45,17 @@ export const porDia = (lista) => { const m = new Map(); for (const j of lista) m
 export const NOMES_RES = { V: 'Vitória', E: 'Empate', D: 'Derrota' };
 export const forma = (c, n = 5) => `<ul class="forma" aria-label="Últimos ${n} jogos, do mais recente ao mais antigo">${c.jogos.slice(0, n).map((j) => `<li class="r-${j.res}" title="${NOMES_RES[j.res]}: ${esc(j.casa)} ${j.gc} x ${j.gf} ${esc(j.fora)}, ${dataCurta(j.data)}"><span class="so-leitor">${NOMES_RES[j.res]} contra ${esc(j.adv)}, </span><b aria-hidden="true">${j.res}</b></li>`).join('')}</ul>`;
 
+const quando = (e) => e.ate ? `${dataCurta(e.data)} a ${dataCurta(e.ate)}` : `${dataCurta(e.data)}, ${e.hora ?? diaSemana(e.data)}`;
+const piso = (slug) => ESPORTES.find((x) => x.slug === slug)?.piso;
 export function evento(e) {
-  const quando = e.ate ? `${dataCurta(e.data)} a ${dataCurta(e.ate)}` : dataCurta(e.data);
-  return `<li class="evento" data-fim="${e.ate ?? e.data}"><p class="evento-quando"><b>${quando}</b> ${e.hora ? `${diaSemana(e.data)}, ${e.hora}` : e.ate ? '' : diaSemana(e.data)}</p><p class="evento-titulo">${esc(e.titulo)}</p><p class="evento-onde">${esc([e.comp, e.onde].filter(Boolean).join(', '))}</p></li>`;
+  return `<li class="evento" data-fim="${e.ate ?? e.data}" style="--piso:${piso(e.esporte)}"><p class="evento-quando">${quando(e)}</p><div><p class="evento-titulo">${esc(e.titulo)}</p><p class="miudo">${esc([e.comp, e.onde].filter(Boolean).join(', '))}</p></div></li>`;
+}
+// Cartão do jogo principal, com contagem regressiva.
+export function cartaz(e, dias) {
+  const [a, b] = e.titulo.split(' x ');
+  return `<div class="cartaz" data-fim="${e.data}">${quadra('futebol', { margem: 0 })}<p class="cartaz-comp">${esc(e.comp)}</p>
+<div class="cartaz-times"><span>${botaoDe(a)}<b>${esc(a)}</b></span><p class="cartaz-conta" data-contagem="${e.data}"><b>${dias}</b><span>${dias === 1 ? 'dia' : 'dias'}</span></p><span>${botaoDe(b)}<b>${esc(b)}</b></span></div>
+<p class="cartaz-onde">${maiuscula(diaSemana(e.data))}, ${dataCurta(e.data)}, ${e.hora}${e.onde ? `. ${esc(e.onde)}` : ''}</p></div>`;
 }
 
 // ---------- Raio-X ----------
@@ -56,8 +66,8 @@ export { sinal };
 export const ficha = (c) => `<div class="ficha" data-ficha="${c.slug}">
 <div class="ficha-topo">${botao(c)}<div><h3>${esc(c.nome)}</h3><p>${c.serieA2026.pos}º no Brasileirão 2026, com ${c.serieA2026.pts} pontos</p></div></div>
 <dl><div><dt>Ataque</dt><dd>${sinal(c.ataque)}</dd><dd class="explica">${textoAtaque(c)}</dd></div><div><dt>Defesa</dt><dd>${sinal(c.defesa)}</dd><dd class="explica">${textoDefesa(c)}</dd></div></dl>
-<p class="ficha-rotulo">Últimos cinco jogos</p>${forma(c)}
-<p class="ficha-acoes"><a class="acao" href="${href(c.url)}">Ver página do ${esc(c.nome)}</a><button type="button" class="acao-leve" data-time="${c.slug}" data-nome="${esc(c.nome)}" hidden>Guardar como meu time</button></p></div>`;
+${forma(c)}
+<p class="ficha-acoes"><a class="acao" href="${href(c.url)}">Abrir ${esc(c.nome)}</a><button type="button" class="acao-leve" data-time="${c.slug}" data-nome="${esc(c.nome)}" hidden>Meu time</button></p></div>`;
 
 export const mesa = (inicial) => `<div class="mesa-grade" data-mesa>
 <div class="mesa-caixa"><p class="eixo eixo-y">Defesa mais forte</p><div class="mesa" role="group" aria-label="Clubes da Série A por força de ataque e defesa">${quadra('futebol', { margem: 0 })}
@@ -72,21 +82,29 @@ export function vitrineHtml() {
 }
 
 // ---------- Moldura ----------
-const MENU_DADOS = [['/jogos/', 'Jogos'], ['/clubes/', 'Clubes'], ['/raio-x/', 'Raio-X']];
+const ICONES = {
+  '/': icone('<path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/>'),
+  '/ultimas/': icone('<path d="M4 5h16M4 10h16M4 15h10M4 20h10"/>'),
+  '/jogos/': icone('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/>'),
+  '/raio-x/': icone('<circle cx="7" cy="16" r="3.2"/><circle cx="16.5" cy="7.5" r="3.2"/><circle cx="17" cy="17.5" r="2"/>'),
+  '/clubes/': icone('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>'),
+};
+const MENU = [['/', 'Início'], ['/ultimas/', 'Matérias'], ['/jogos/', 'Jogos'], ['/raio-x/', 'Raio-X'], ['/clubes/', 'Clubes']];
 export function pagina({ titulo, desc, path, corpo, atual = '', imagem = '', tipo = 'website', jsonld = [], noindex = false, versao = '' }) {
   const url = SITE_URL + path;
   const cheio = path === '/' ? `${site.nomeCompleto}: futebol e outros esportes` : `${titulo} | ${site.nome}`;
   const og = `${SITE_URL}/img/${imagem || 'capa-futebol'}-og.jpg`;
   const item = ([p, n]) => `<a href="${href(p)}"${atual === p ? ' aria-current="page"' : ''}>${n}</a>`;
+  const guia = MENU.some(([p]) => p === atual) ? atual : esportesAtivos.some((e) => `/${e.slug}/` === atual) ? '/ultimas/' : '';
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(cheio)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#062a1f">
 <link rel="icon" type="image/png" href="${href('/img/favicon.png')}">
 <link rel="apple-touch-icon" href="${href('/img/logo.png')}">
 <link rel="manifest" href="${href('/manifest.webmanifest')}">
@@ -108,28 +126,22 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).repl
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo">
-<div class="caixa topo-linha">
-<a class="marca" href="${href('/')}"><img src="${href('/img/logo.png')}" alt="" width="48" height="48"><span>${esc(site.nome)}</span></a>
+<header class="topo"><div class="caixa">
+<a class="marca" href="${href('/')}"><img src="${href('/img/logo.png')}" alt="" width="40" height="40"><span>${esc(site.nome)}</span></a>
+<nav class="menu" aria-label="Principal">${esportesAtivos.map((e) => item([`/${e.slug}/`, e.nome])).join('')}<i aria-hidden="true"></i>${MENU.slice(2).map(item).join('')}</nav>
 <div class="topo-acoes"><a class="meu-time" href="${href('/clubes/')}" data-meu-time hidden></a>
 <button type="button" class="so-icone" data-abre-busca aria-label="Buscar">${LUPA}</button>
 <button type="button" class="so-icone" data-tema-troca aria-label="Trocar entre tema claro e escuro">${TEMA}</button></div>
-</div>
-<nav class="menu" aria-label="Principal"><div class="caixa">${esportesAtivos.map((e) => item([`/${e.slug}/`, e.nome])).join('')}<span class="menu-corte" aria-hidden="true"></span>${MENU_DADOS.map(item).join('')}</div></nav>
-</header>
+</div></header>
 <main id="conteudo" tabindex="-1">
 ${corpo}
 </main>
-<footer class="rodape">
-<div class="caixa rodape-grade">
-<div><p class="marca"><img src="${href('/img/logo.png')}" alt="" width="64" height="64" loading="lazy"><span>${esc(site.nome)}</span></p><p>${esc(site.descricao)}</p></div>
-<nav aria-label="Esportes"><h2>Esportes</h2>${esportesAtivos.map((e) => item([`/${e.slug}/`, e.nome])).join('')}</nav>
-<nav aria-label="Dados"><h2>Dados</h2>${MENU_DADOS.map(item).join('')}${item(['/ultimas/', 'Todas as matérias'])}</nav>
-<nav aria-label="Sobre o site"><h2>O site</h2>${[['/sobre/', 'Quem somos'], ['/contato/', 'Contato'], ['/correcoes/', 'Correções'], ['/privacidade/', 'Privacidade']].map(item).join('')}</nav>
-<nav aria-label="Redes sociais"><h2>Redes</h2>${redes.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>`).join('')}<a href="${href('/rss.xml')}">RSS</a></nav>
-</div>
-<p class="caixa rodape-fim">© ${new Date().getFullYear()} ${esc(site.nomeCompleto)}</p>
-</footer>
+<footer class="rodape"><div class="caixa">
+<nav aria-label="Redes sociais">${redes.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a>`).join('')}</nav>
+<nav aria-label="Sobre o site">${[['/sobre/', 'Quem somos'], ['/contato/', 'Contato'], ['/correcoes/', 'Correções'], ['/privacidade/', 'Privacidade'], ['/rss.xml', 'RSS']].map(item).join('')}</nav>
+<p>© ${new Date().getFullYear()} ${esc(site.nomeCompleto)}</p>
+</div></footer>
+<nav class="barra" aria-label="Seções">${MENU.map(([p, n]) => `<a href="${href(p)}"${guia === p ? ' aria-current="page"' : ''}>${ICONES[p]}<span>${n}</span></a>`).join('')}</nav>
 <dialog class="busca" aria-label="Busca"><form method="dialog"><label for="campo-busca">Buscar matérias, clubes e páginas</label><div class="busca-linha"><input id="campo-busca" type="search" autocomplete="off" placeholder="Ex.: Palmeiras"><button class="so-icone" aria-label="Fechar busca">${FECHAR}</button></div></form><div class="busca-saida" aria-live="polite"></div></dialog>
 <script src="${href('/js/site.js')}?v=${versao}" defer data-base="${href('')}"></script>
 </body>

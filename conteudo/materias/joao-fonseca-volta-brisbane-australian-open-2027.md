@@ -2,6 +2,9 @@
 titulo: João Fonseca marca a volta: Brisbane primeiro, Australian Open depois
 esporte: tenis
 data: 2026-12-23
+imagem: tenis-quadra-azul
+foco: 38% 50%
+credito: Quadra dura azul, foto de arquivo sem João Fonseca: Aaron Lai / Flickr, CC BY 2.0, com cortes
 resumo: Fora do circuito desde a Copa Davis, em setembro, o carioca abre 2027 na Austrália. Thiago Wild também está na chave principal em Melbourne.
 fontes: Jornal do Comércio|https://www.jornaldocomercio.com/esportes/2026/12/1272913-joao-fonseca-define-volta-ao-circuito-de-tenis-em-2027-e-faz-estreia-no-atp-de-brisbane.html; IstoÉ|https://istoe.com.br/joao-fonseca-thiago-wild-australian-open-2027
 ---

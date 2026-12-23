@@ -3,6 +3,7 @@ titulo: Supercopa do desempate: Flamengo e Palmeiras voltam a Brasília em 24 de
 esporte: futebol
 secao: resultados
 data: 2026-12-23
+foco: 62% 50%
 resumo: Cada um já ganhou uma Supercopa do outro no Mané Garrincha. A terceira decisão vale o primeiro título nacional de 2027.
 imagem: mane-garrincha-aereo
 credito: Foto: Rui Faquini / Portal da Copa, CC BY 3.0 BR, com cortes

@@ -2,6 +2,8 @@
 titulo: LeBron volta a Los Angeles no Natal da NBA, agora do outro lado
 esporte: basquete
 data: 2026-12-23
+imagem: nba-76ers
+credito: Quadra do Philadelphia 76ers. Foto de arquivo: Jon Seidman / Flickr, CC BY 2.0, com cortes
 resumo: Cinco jogos na sexta-feira, a revanche da última final e o brasileiro Gui Santos fechando a noite. Veja os horários de Brasília.
 fontes: VAVEL Brasil|https://www.vavel.com/br/basquete/2026/12/21/1284812-rodada-de-natal-da-nba-chega-a-79-edicao-com-cinco-jogos.html
 ---
