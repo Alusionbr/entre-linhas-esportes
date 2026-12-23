@@ -1,0 +1,505 @@
+{
+ "atualizado": "2026-12-23",
+ "clubes": [
+  {
+   "slug": "flamengo",
+   "nome": "Flamengo",
+   "sigla": "FLA",
+   "cidade": "Rio de Janeiro, RJ",
+   "cores": [
+    "#c8102e",
+    "#111111",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 1,
+    "pts": 82,
+    "v": 24,
+    "e": 10,
+    "d": 4,
+    "gp": 76,
+    "gc": 33,
+    "destino": "libertadores"
+   },
+   "forca": {
+    "ataque": 0.37183,
+    "defesa": 0.29787
+   }
+  },
+  {
+   "slug": "palmeiras",
+   "nome": "Palmeiras",
+   "sigla": "PAL",
+   "cidade": "São Paulo, SP",
+   "cores": [
+    "#006437",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 2,
+    "pts": 75,
+    "v": 21,
+    "e": 12,
+    "d": 5,
+    "gp": 65,
+    "gc": 30,
+    "destino": "libertadores"
+   },
+   "forca": {
+    "ataque": 0.20064,
+    "defesa": 0.25419
+   }
+  },
+  {
+   "slug": "cruzeiro",
+   "nome": "Cruzeiro",
+   "sigla": "CRU",
+   "cidade": "Belo Horizonte, MG",
+   "cores": [
+    "#0a3a9b",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 3,
+    "pts": 72,
+    "v": 22,
+    "e": 6,
+    "d": 10,
+    "gp": 63,
+    "gc": 52,
+    "destino": "libertadores"
+   },
+   "forca": {
+    "ataque": 0.12674,
+    "defesa": 0.07551
+   }
+  },
+  {
+   "slug": "fluminense",
+   "nome": "Fluminense",
+   "sigla": "FLU",
+   "cidade": "Rio de Janeiro, RJ",
+   "cores": [
+    "#7a1531",
+    "#00613c",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 4,
+    "pts": 63,
+    "v": 18,
+    "e": 9,
+    "d": 11,
+    "gp": 58,
+    "gc": 45,
+    "destino": "libertadores"
+   },
+   "forca": {
+    "ataque": 0.04233,
+    "defesa": 0.11857
+   }
+  },
+  {
+   "slug": "bahia",
+   "nome": "Bahia",
+   "sigla": "BAH",
+   "cidade": "Salvador, BA",
+   "cores": [
+    "#0b4ea2",
+    "#d8232a",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 5,
+    "pts": 60,
+    "v": 16,
+    "e": 12,
+    "d": 10,
+    "gp": 54,
+    "gc": 48,
+    "destino": "libertadores"
+   },
+   "forca": {
+    "ataque": 0.06671,
+    "defesa": -0.00253
+   }
+  },
+  {
+   "slug": "athletico-pr",
+   "nome": "Athletico-PR",
+   "sigla": "CAP",
+   "cidade": "Curitiba, PR",
+   "cores": [
+    "#c4161c",
+    "#111111",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 6,
+    "pts": 58,
+    "v": 16,
+    "e": 10,
+    "d": 12,
+    "gp": 57,
+    "gc": 51,
+    "destino": "pre-libertadores"
+   },
+   "forca": {
+    "ataque": -0.02254,
+    "defesa": -0.07099
+   }
+  },
+  {
+   "slug": "santos",
+   "nome": "Santos",
+   "sigla": "SAN",
+   "cidade": "Santos, SP",
+   "cores": [
+    "#ffffff",
+    "#111111",
+    "#111111"
+   ],
+   "serieA2026": {
+    "pos": 7,
+    "pts": 56,
+    "v": 15,
+    "e": 11,
+    "d": 12,
+    "gp": 58,
+    "gc": 53,
+    "destino": "pre-libertadores"
+   },
+   "forca": {
+    "ataque": 0.0584,
+    "defesa": -0.00959
+   }
+  },
+  {
+   "slug": "bragantino",
+   "nome": "Bragantino",
+   "sigla": "RBB",
+   "cidade": "Bragança Paulista, SP",
+   "cores": [
+    "#ffffff",
+    "#d2003c",
+    "#10203a"
+   ],
+   "serieA2026": {
+    "pos": 8,
+    "pts": 53,
+    "v": 15,
+    "e": 8,
+    "d": 15,
+    "gp": 48,
+    "gc": 43,
+    "destino": "sul-americana"
+   },
+   "forca": {
+    "ataque": 0.00749,
+    "defesa": 0.00227
+   }
+  },
+  {
+   "slug": "vasco",
+   "nome": "Vasco",
+   "sigla": "VAS",
+   "cidade": "Rio de Janeiro, RJ",
+   "cores": [
+    "#111111",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 9,
+    "pts": 53,
+    "v": 15,
+    "e": 8,
+    "d": 15,
+    "gp": 52,
+    "gc": 52,
+    "destino": "sul-americana"
+   },
+   "forca": {
+    "ataque": 0.05161,
+    "defesa": -0.01078
+   }
+  },
+  {
+   "slug": "atletico-mg",
+   "nome": "Atlético-MG",
+   "sigla": "CAM",
+   "cidade": "Belo Horizonte, MG",
+   "cores": [
+    "#111111",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 10,
+    "pts": 52,
+    "v": 14,
+    "e": 10,
+    "d": 14,
+    "gp": 46,
+    "gc": 45,
+    "destino": "sul-americana"
+   },
+   "forca": {
+    "ataque": -0.06029,
+    "defesa": 0.03973
+   }
+  },
+  {
+   "slug": "sao-paulo",
+   "nome": "São Paulo",
+   "sigla": "SAO",
+   "cidade": "São Paulo, SP",
+   "cores": [
+    "#ffffff",
+    "#d2122e",
+    "#111111"
+   ],
+   "serieA2026": {
+    "pos": 11,
+    "pts": 49,
+    "v": 13,
+    "e": 10,
+    "d": 15,
+    "gp": 44,
+    "gc": 43,
+    "destino": "sul-americana"
+   },
+   "forca": {
+    "ataque": -0.07785,
+    "defesa": 0.08057
+   }
+  },
+  {
+   "slug": "corinthians",
+   "nome": "Corinthians",
+   "sigla": "COR",
+   "cidade": "São Paulo, SP",
+   "cores": [
+    "#ffffff",
+    "#111111",
+    "#111111"
+   ],
+   "serieA2026": {
+    "pos": 12,
+    "pts": 47,
+    "v": 12,
+    "e": 11,
+    "d": 15,
+    "gp": 47,
+    "gc": 44,
+    "destino": "sul-americana"
+   },
+   "forca": {
+    "ataque": -0.03159,
+    "defesa": 0.10196
+   }
+  },
+  {
+   "slug": "coritiba",
+   "nome": "Coritiba",
+   "sigla": "CFC",
+   "cidade": "Curitiba, PR",
+   "cores": [
+    "#ffffff",
+    "#00543c",
+    "#00543c"
+   ],
+   "serieA2026": {
+    "pos": 13,
+    "pts": 47,
+    "v": 12,
+    "e": 11,
+    "d": 15,
+    "gp": 44,
+    "gc": 55,
+    "destino": "sul-americana"
+   },
+   "forca": {
+    "ataque": -0.19212,
+    "defesa": -0.16567
+   }
+  },
+  {
+   "slug": "vitoria",
+   "nome": "Vitória",
+   "sigla": "VIT",
+   "cidade": "Salvador, BA",
+   "cores": [
+    "#d2122e",
+    "#111111",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 14,
+    "pts": 44,
+    "v": 12,
+    "e": 8,
+    "d": 18,
+    "gp": 44,
+    "gc": 60,
+    "destino": ""
+   },
+   "forca": {
+    "ataque": -0.15036,
+    "defesa": -0.1228
+   }
+  },
+  {
+   "slug": "gremio",
+   "nome": "Grêmio",
+   "sigla": "GRE",
+   "cidade": "Porto Alegre, RS",
+   "cores": [
+    "#0d80bf",
+    "#111111",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 15,
+    "pts": 44,
+    "v": 11,
+    "e": 11,
+    "d": 16,
+    "gp": 42,
+    "gc": 50,
+    "destino": "libertadores"
+   },
+   "forca": {
+    "ataque": -0.09916,
+    "defesa": -0.06529
+   }
+  },
+  {
+   "slug": "mirassol",
+   "nome": "Mirassol",
+   "sigla": "MIR",
+   "cidade": "Mirassol, SP",
+   "cores": [
+    "#f7d117",
+    "#00613c",
+    "#00472c"
+   ],
+   "serieA2026": {
+    "pos": 16,
+    "pts": 44,
+    "v": 11,
+    "e": 11,
+    "d": 16,
+    "gp": 42,
+    "gc": 50,
+    "destino": ""
+   },
+   "forca": {
+    "ataque": -0.04827,
+    "defesa": 0.00345
+   }
+  },
+  {
+   "slug": "botafogo",
+   "nome": "Botafogo",
+   "sigla": "BOT",
+   "cidade": "Rio de Janeiro, RJ",
+   "cores": [
+    "#111111",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 17,
+    "pts": 43,
+    "v": 11,
+    "e": 10,
+    "d": 17,
+    "gp": 48,
+    "gc": 64,
+    "destino": "rebaixado"
+   },
+   "forca": {
+    "ataque": 0.01762,
+    "defesa": -0.0451
+   }
+  },
+  {
+   "slug": "internacional",
+   "nome": "Internacional",
+   "sigla": "INT",
+   "cidade": "Porto Alegre, RS",
+   "cores": [
+    "#d10a11",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 18,
+    "pts": 41,
+    "v": 10,
+    "e": 11,
+    "d": 17,
+    "gp": 44,
+    "gc": 52,
+    "destino": "rebaixado"
+   },
+   "forca": {
+    "ataque": -0.01031,
+    "defesa": 0.00026
+   }
+  },
+  {
+   "slug": "remo",
+   "nome": "Remo",
+   "sigla": "REM",
+   "cidade": "Belém, PA",
+   "cores": [
+    "#0c2340",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 19,
+    "pts": 32,
+    "v": 7,
+    "e": 11,
+    "d": 20,
+    "gp": 42,
+    "gc": 67,
+    "destino": "rebaixado"
+   },
+   "forca": {
+    "ataque": -0.20304,
+    "defesa": -0.29473
+   }
+  },
+  {
+   "slug": "chapecoense",
+   "nome": "Chapecoense",
+   "sigla": "CHA",
+   "cidade": "Chapecó, SC",
+   "cores": [
+    "#00853f",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "serieA2026": {
+    "pos": 20,
+    "pts": 25,
+    "v": 5,
+    "e": 10,
+    "d": 23,
+    "gp": 37,
+    "gc": 74,
+    "destino": "rebaixado"
+   },
+   "forca": {
+    "ataque": -0.27964,
+    "defesa": -0.38593
+   }
+  }
+ ]
+}

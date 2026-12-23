@@ -1,0 +1,6 @@
+[
+  { "nome": "Facebook", "url": "https://www.facebook.com/profile.php?id=61596574204469", "ativo": true },
+  { "nome": "Instagram", "url": "https://www.instagram.com/entrelinhas.esportes/", "ativo": true },
+  { "nome": "YouTube", "url": "https://www.youtube.com/@entrelinhasesportes-j8y", "ativo": true },
+  { "nome": "TikTok", "url": "", "ativo": false }
+]

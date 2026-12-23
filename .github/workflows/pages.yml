@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Publicar site
 
 on:
   push:
@@ -25,8 +25,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/decode-img.mjs
       - run: node build.mjs
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH || '/entre-linhas-esportes' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://alusionbr.github.io/entre-linhas-esportes' }}
       - uses: actions/configure-pages@v5
         with:
           enablement: true

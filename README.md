@@ -1,63 +1,69 @@
 # Entre Linhas Esportes
 
-Portal estático de notícias de futebol brasileiro. Sem dependências: só Node (qualquer versão recente, 18+).
+Site de esportes com matérias, resultados, agenda, páginas de clubes e o Raio-X da Série A. É um site estático: não precisa de servidor, banco de dados nem instalação de pacotes. Basta o Node 18 ou mais novo.
 
 ```bash
-node build.mjs          # gera dist/ e valida links internos e "undefined"
+node build.mjs                        # gera o site em dist/ e confere todos os links internos
+BASE_PATH="" node build.mjs && npx serve dist   # para ver no computador
 ```
 
-Variáveis opcionais: `BASE_PATH` (padrão `/entre-linhas-esportes`; use `BASE_PATH=""` na raiz de um domínio próprio) e `SITE_URL` (padrão `https://alusionbr.github.io/entre-linhas-esportes`). Para ver localmente: `BASE_PATH="" npx serve dist` ou qualquer servidor estático.
+Para entender as decisões e continuar o projeto, leia o [CONTINUIDADE.md](CONTINUIDADE.md).
 
-## Estrutura
+## Publicar uma matéria
 
-- `content/artigos/*.md`: matérias. `img/`: imagens. `data/`: `vitrine.json`, `social.json`, `site.json`.
-- `css/style.css`, `js/main.js`: copiados para `dist/`. O JS só liga o botão "Copiar link".
-- `dist/` é gerado (ignorado pelo git); o deploy roda no GitHub Actions (`.github/workflows/pages.yml`) a cada push na `main`.
-
-## Adicionar um artigo
-
-Crie `content/artigos/meu-slug.md` (o nome do arquivo vira a URL):
+Crie `conteudo/materias/nome-da-materia.md`. O nome do arquivo vira o endereço.
 
 ```markdown
 ---
 titulo: Título da matéria
-secao: resultados        # resultados | polemicas | mercado-da-bola | historia
-data: 2026-12-12
-resumo: Uma frase para cards e SEO.
-imagem: ent06            # prefixo das imagens
-imagens: 3               # precisa existir img/ent06-cena1..3.webp e -card.webp
+esporte: futebol            # futebol, basquete, volei, tenis ou automobilismo
+secao: resultados           # só no futebol: resultados, mercado-da-bola, polemicas ou historia
+data: 2026-12-23
+atualizado: 2026-12-24      # opcional
+resumo: Uma frase que aparece nas listas e no Google.
+imagem: estadio-noite       # opcional; sem imagem, entra o desenho da quadra do esporte
+credito: Foto: Nome / Fonte, licença    # opcional; sem crédito aparece "Ilustração"
+clubes: Palmeiras, Flamengo # opcional; nomes iguais aos de dados/clubes.json
+fontes: Nome da fonte|https://endereco; Outra fonte|https://endereco
 ---
-Parágrafo. **negrito**.
+Texto com **negrito** e [link](https://exemplo.com).
 
 ## Subtítulo
 - item de lista
 
-> citação
+![Legenda|Foto: crédito](nome-da-imagem)
+
+> Pergunta final para o leitor, que ganha um botão para responder no Facebook.
 ```
 
-As cenas 2..n são distribuídas ao fim das seções `##`. O anúncio interno aparece após o 2º bloco de texto. Para trocar o destaque da home, edite `destaque` em `data/site.json` (slug do artigo); por padrão vale o mais recente.
+Cada imagem tem três arquivos em `img/`: `nome.webp` (até 1600 px, proporção 3:2), `nome-p.webp` (640 x 427) e `nome-og.jpg` (1200 x 630, para compartilhamento).
 
-## Editar a Vitrine (afiliados Shopee)
+A matéria grande da página inicial é o `destaque` em `dados/site.json`.
 
-Edite `data/vitrine.json`. Cada item: `titulo`, `preco`, `link`, `imagem` (URL; vazio usa o `emoji`) e `exemplo`. Com `"exemplo": true` aparece o selo EXEMPLO; troque o `link` `"#"` pelo link de afiliado real e remova `exemplo`. Links reais saem com `rel="sponsored nofollow noopener"`. Os placeholders atuais não têm links nem preços reais.
+## Editar os dados
 
-## Redes e contato
+| Arquivo | O que guarda |
+| --- | --- |
+| `dados/jogos.json` | Resultados. `node scripts/atualizar-jogos.mjs` acrescenta os novos |
+| `dados/clubes.json` | Clubes da Série A: cores, classificação e força de ataque e defesa |
+| `dados/agenda.json` | Próximos jogos e provas. Os passados somem sozinhos |
+| `dados/redes.json` | Redes sociais. Só aparece o que estiver com `"ativo": true` |
+| `dados/vitrine.json` | Produtos de afiliado. A seção só aparece com links reais |
+| `dados/site.json` | Nome, descrição, e-mail de contato e destaque |
 
-`data/social.json`: só entradas com `"ativo": true` aparecem. Facebook está só como texto (falta URL); Instagram e TikTok estão ocultos. O e-mail de contato é `emailContato` em `data/site.json` (hoje `[TODO e-mail de contato]`).
+## Incluir um esporte
 
-## Plugar o AdSense (com domínio próprio)
+1. Acrescente o esporte em `ESPORTES`, no arquivo `src/config.mjs`, com a cor do piso.
+2. Desenhe as linhas da quadra em `src/quadras.mjs`.
+3. Coloque `capa-nome-og.jpg` em `img/`.
+4. Publique uma matéria. O esporte entra no menu, no rodapé e na página inicial.
 
-1. Publique em domínio próprio e gere com `BASE_PATH=""` e `SITE_URL=https://seudominio.com.br` (ajuste também o workflow).
-2. Gere o `ads.txt` na raiz de `dist/` acrescentando em `build.mjs`, perto do `robots.txt`, a linha `escreve('ads.txt', '...\n')` com o conteúdo fornecido pelo AdSense: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`.
-3. Cole o script do AdSense no `<head>` do template, no lugar do comentário `ADSENSE` em `pagina()` no `build.mjs`.
-4. Cole o código de cada bloco dentro dos contêineres `.ad-slot` (`header`, `artigo`, `sidebar`), também em `build.mjs` (função `adSlot`).
-5. Atualize a Política de Privacidade, que hoje diz que anúncios "poderão" ser exibidos.
+## Colocar no ar
 
-Os `.ad-slot` ficam ocultos por padrão. Para visualizar as posições, adicione `class="show-ads"` ao `<body>` (borda tracejada). Nenhum código ou ID do AdSense está incluído.
+A publicação é automática quando algo entra na `main`. Na primeira vez, abra Settings, Pages e escolha **GitHub Actions** em Source.
 
-## Atualizar o artigo do Palmeiras com o placar
+Com domínio próprio, crie em Settings, Secrets and variables, Actions, Variables: `BASE_PATH` com o valor `/` e `SITE_URL` com `https://seudominio.com.br`.
 
-Edite `content/artigos/palmeiras-sundowns-doha-final-psg.md`: remova ou troque o bloco `> **Aviso:** ...`, acrescente o placar e os autores dos gols (por exemplo em uma nova seção `## Como foi o jogo`), ajuste `titulo`/`resumo` ao resultado e atualize `data` se quiser. Depois, commit e push na `main`.
+## Créditos
 
-## Imagens no repositório
-As imagens ficam em `img-b64/*.b64` (base64) e o CI as decodifica para `img/` com `node scripts/decode-img.mjs` antes do build. Para build local: rode esse comando uma vez (ou use as .webp já presentes em `img/`). Para adicionar imagem nova: gere o .webp em `img/` e o .b64 correspondente (`base64 -w0 img/x.webp > img-b64/x.webp.b64`).
+Fotos do estádio Mané Garrincha: Portal da Copa, CC BY 3.0 BR, com o autor em cada legenda. Fonte Archivo, licença SIL OFL em `fontes/LICENCA-ARCHIVO.txt`.

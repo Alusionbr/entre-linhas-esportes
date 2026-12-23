@@ -1,0 +1,186 @@
+{
+ "_leia": "Datas no horário de Brasília. Eventos passados saem do site sozinhos. 'ate' é opcional, para torneios de vários dias.",
+ "eventos": [
+  {
+   "esporte": "basquete",
+   "comp": "NBA, rodada de Natal",
+   "data": "2026-12-25",
+   "hora": "14:00",
+   "titulo": "Knicks x Spurs",
+   "onde": "ESPN 2"
+  },
+  {
+   "esporte": "basquete",
+   "comp": "NBA, rodada de Natal",
+   "data": "2026-12-25",
+   "hora": "16:30",
+   "titulo": "Celtics x Heat",
+   "onde": "ESPN 2"
+  },
+  {
+   "esporte": "basquete",
+   "comp": "NBA, rodada de Natal",
+   "data": "2026-12-25",
+   "hora": "19:00",
+   "titulo": "Lakers x 76ers",
+   "onde": "ESPN 2"
+  },
+  {
+   "esporte": "basquete",
+   "comp": "NBA, rodada de Natal",
+   "data": "2026-12-25",
+   "hora": "22:00",
+   "titulo": "Timberwolves x Thunder",
+   "onde": "ESPN 2"
+  },
+  {
+   "esporte": "basquete",
+   "comp": "NBA, rodada de Natal",
+   "data": "2026-12-26",
+   "hora": "00:30",
+   "titulo": "Warriors x Nuggets",
+   "onde": "ESPN 2"
+  },
+  {
+   "esporte": "tenis",
+   "comp": "ATP 250",
+   "data": "2027-01-04",
+   "ate": "2027-01-10",
+   "titulo": "Brisbane, com João Fonseca"
+  },
+  {
+   "esporte": "volei",
+   "comp": "Superliga feminina",
+   "data": "2027-01-07",
+   "hora": "18:30",
+   "titulo": "Pinheiros x Praia Clube",
+   "onde": "Sportv 2"
+  },
+  {
+   "esporte": "volei",
+   "comp": "Superliga feminina",
+   "data": "2027-01-08",
+   "hora": "18:30",
+   "titulo": "Sancor Londrina x Fluminense",
+   "onde": "GE TV"
+  },
+  {
+   "esporte": "volei",
+   "comp": "Superliga feminina",
+   "data": "2027-01-08",
+   "hora": "21:00",
+   "titulo": "Paulistano Barueri x Sesc RJ Flamengo",
+   "onde": "Sportv 2"
+  },
+  {
+   "esporte": "volei",
+   "comp": "Superliga feminina",
+   "data": "2027-01-09",
+   "hora": "16:00",
+   "titulo": "Mackenzie x Sesi Bauru",
+   "onde": "GE TV"
+  },
+  {
+   "esporte": "volei",
+   "comp": "Superliga feminina",
+   "data": "2027-01-09",
+   "hora": "18:30",
+   "titulo": "Osasco x Brasília",
+   "onde": "Sportv 2"
+  },
+  {
+   "esporte": "volei",
+   "comp": "Superliga feminina",
+   "data": "2027-01-09",
+   "hora": "21:00",
+   "titulo": "Brusque x Minas",
+   "onde": "Sportv 2"
+  },
+  {
+   "esporte": "futebol",
+   "comp": "Paulistão",
+   "data": "2027-01-09",
+   "hora": "20:30",
+   "titulo": "Capivariano x Palmeiras"
+  },
+  {
+   "esporte": "futebol",
+   "comp": "Paulistão",
+   "data": "2027-01-13",
+   "hora": "19:30",
+   "titulo": "Palmeiras x Santos"
+  },
+  {
+   "esporte": "futebol",
+   "comp": "Paulistão",
+   "data": "2027-01-16",
+   "hora": "20:30",
+   "titulo": "Primavera x Palmeiras"
+  },
+  {
+   "esporte": "futebol",
+   "comp": "Paulistão",
+   "data": "2027-01-21",
+   "hora": "19:30",
+   "titulo": "Guarani x Palmeiras"
+  },
+  {
+   "esporte": "tenis",
+   "comp": "Grand Slam",
+   "data": "2027-01-17",
+   "titulo": "Começa o Australian Open"
+  },
+  {
+   "esporte": "futebol",
+   "comp": "Supercopa Rei",
+   "data": "2027-01-24",
+   "hora": "16:00",
+   "titulo": "Flamengo x Palmeiras",
+   "onde": "Mané Garrincha, Brasília"
+  },
+  {
+   "esporte": "futebol",
+   "comp": "Paulistão",
+   "data": "2027-01-31",
+   "hora": "16:00",
+   "titulo": "Palmeiras x Corinthians"
+  },
+  {
+   "esporte": "futebol",
+   "comp": "Paulistão",
+   "data": "2027-02-06",
+   "hora": "16:00",
+   "titulo": "São Paulo x Palmeiras"
+  },
+  {
+   "esporte": "futebol",
+   "comp": "Paulistão",
+   "data": "2027-02-14",
+   "hora": "20:30",
+   "titulo": "Palmeiras x Bragantino"
+  },
+  {
+   "esporte": "automobilismo",
+   "comp": "Fórmula 1",
+   "data": "2027-02-24",
+   "ate": "2027-02-27",
+   "titulo": "Testes de pré-temporada",
+   "onde": "Bahrein"
+  },
+  {
+   "esporte": "automobilismo",
+   "comp": "Fórmula 1",
+   "data": "2027-03-12",
+   "ate": "2027-03-14",
+   "titulo": "GP do Bahrein, abertura da temporada"
+  },
+  {
+   "esporte": "automobilismo",
+   "comp": "Fórmula 1",
+   "data": "2027-11-05",
+   "ate": "2027-11-07",
+   "titulo": "GP de São Paulo",
+   "onde": "Interlagos"
+  }
+ ]
+}
